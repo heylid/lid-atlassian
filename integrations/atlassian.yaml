@@ -1,0 +1,46 @@
+name: atlassian
+title: Atlassian (Jira and Confluence)
+description: >-
+  Adds Atlassian's remote MCP server (Rovo MCP server) to the agent's tools: Jira and
+  Confluence on the sites you grant. Sign in with OAuth, or give it a service account API key.
+min_size: null
+instructions: |
+  You have Atlassian's MCP server (tools for Jira and Confluence, on the Atlassian sites the
+  user granted Lid access to). One server covers both products. Use it to search and read
+  Jira issues and Confluence pages, and to create or update them when asked.
+
+  - Read before you write: look up the issue or page, and the project or space, before you
+    change anything.
+  - Writes are visible to other people and notify them: creating, editing, transitioning or
+    commenting on an issue, and creating or updating a page. Do only what the user asked, and
+    say what you changed (with the issue key or page title).
+  - Deleting issues, comments or attachments, changing permissions and managing projects are
+    permanent or high-impact. Do them only when the user asks for exactly that.
+  - Some tools are found through the server's `discover` tool and run through its execute
+    tools, rather than being listed. If a tool you expect is not listed, ask the server to
+    discover it.
+  - If a call fails because the credential needs connecting again, tell the user: the
+    connection has to be renewed in Lid's web app (Credentials).
+credentials:
+  - name: atlassian
+    title: Atlassian account
+    description: >-
+      Sign in with Atlassian (OAuth), or use a service account API key. Personal API tokens
+      are not supported. A service account key needs API-token authentication allowed by your
+      organization's Atlassian admin, and the key's scopes must include read:me and
+      read:account alongside the Jira and Confluence scopes you want the agent to have.
+    accepts:
+      - type: mcp-oauth
+        rules:
+          hosts: [mcp.atlassian.com]
+      - type: static-secret
+        rules:
+          hosts: [mcp.atlassian.com]
+          placements:
+            - {in: header, name: authorization, format: "Bearer {secret}"}
+mcp:
+  - name: atlassian
+    title: Jira and Confluence
+    transport: http
+    url: "https://mcp.atlassian.com/v2/mcp"
+    credential: atlassian
