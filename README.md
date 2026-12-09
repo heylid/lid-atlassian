@@ -33,6 +33,11 @@ Rovo MCP server as available only if the organization's admin enabled it (in Atl
 security policies). A service account key does nothing until then. OAuth needs no such
 setting.
 
+**Not yet verified:** OAuth against `/v2/mcp` (with `audience=api.atlassian.com`, the quirk
+for `auth.atlassian.com`) is checked by hand on the preview (epic 109 section 12), as is the
+`discover`/execute wording in the agent's instructions, which comes from Atlassian's
+supported-tools page, not from a live session.
+
 Sources: Atlassian's Rovo MCP server documentation on support.atlassian.com: "Getting started
 with the Atlassian Remote MCP server", "Configuring authentication via API token" and
 "Supported tools".
