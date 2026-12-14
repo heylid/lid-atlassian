@@ -39,7 +39,7 @@ credentials:
           placements:
             - {in: header, name: authorization, format: "Bearer {secret}"}
 mcp:
-  - name: atlassian
+  - name: mcp
     title: Jira and Confluence
     transport: http
     url: "https://mcp.atlassian.com/v2/mcp"
