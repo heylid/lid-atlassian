@@ -57,14 +57,14 @@ An organization admin does the first two steps in Atlassian Administration
 
 | What you see | Cause and fix |
 |---|---|
-| `invalid_token` / `Missing or invalid access token` with a key | The key is not a service account key (a personal token won't work), it expired, or it was mistyped. Create a service account key and replace the credential. |
+| The server answers that the token is missing or invalid, with a key | The key is not a service account key (a personal token won't work), it expired, or it was mistyped. Create a service account key and replace the credential. |
 | The key is refused or does nothing, and the organization is new to MCP | **API token** is off. An admin turns it on: **Connectors**, **Atlassian MCP server**, **Authentication**. |
 | The server can't identify the account, or a call fails for a missing scope | The key lacks `read:me` or `read:account`, or the Jira or Confluence scope for that call. Scopes can't be edited: create a new key with them. |
-| `The app is not installed on this instance`, or the account sees no sites | The service account has no app role on that site or product. Add one under **Directory**, **Service accounts**. |
+| An error that the app is not installed on the instance, or the account sees no sites | The service account has no app role on that site or product. Add one under **Directory**, **Service accounts**. |
 | `Access denied: Your organization admin has not authorized the write permission.` (or `read`, `search`) | An admin has not allowed that permission for the MCP server: **Connectors**, **Atlassian MCP server**, **Permissions** tab. |
-| Consent screen: `Your organization admin must authorize access from this redirect URL.` | An admin must allow the redirect URL named in the error: **Connectors**, **Atlassian MCP server**, domain settings (**Allowed domains**, **Add domain**). Then sign in again, in a private window. |
+| Consent screen: `Your organization admin must authorize access from this redirect URL.` | An admin must allow the redirect URL named in the error: **Connectors**, **Atlassian MCP server**, the domain settings (**Add domain**; **Allow Atlassian supported domains** controls Atlassian's own). Then sign in again, in a private window. |
 | Only one site can be selected at sign-in | An admin turned off **Enable access to multiple sites and workspaces** (**Access** tab). Ask them to turn it on, then disconnect and sign in again; it affects only new connections. |
-| `403` mentioning an IP address | The organization has an IP allowlist that doesn't include Lid. An admin must add it. |
+| A 403 that mentions an IP address | It may be the organization's IP allowlist (managed in Atlassian Administration) blocking the request. This guide doesn't know an address to add. |
 | Some tools you expect are missing | The server lists some tools only through its `discover` tool, and some tools aren't available to API keys. The agent can ask the server to discover them. |
 | Lid says the credential needs connecting again | The OAuth sign-in expired or was revoked, or the key expired: sign in again, or replace the key. |
 
@@ -73,4 +73,4 @@ Sources: [Getting started with the Atlassian Remote MCP server](https://support.
 [Control Atlassian Rovo MCP server settings](https://support.atlassian.com/security-and-access-policies/docs/control-atlassian-rovo-mcp-server-settings/),
 [Configure Atlassian MCP server permissions](https://support.atlassian.com/security-and-access-policies/docs/configure-atlassian-mcp-server-permissions/),
 [Manage API tokens for service accounts](https://support.atlassian.com/user-management/docs/manage-api-tokens-for-service-accounts/).
-Menu names and error wording are Atlassian's and may differ.
+Menu names and error wording are Atlassian's and may differ; rows without a quotation describe a symptom.
