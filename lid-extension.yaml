@@ -4,5 +4,6 @@ title: Atlassian
 description: >-
   Gives the agent Atlassian's remote MCP server for Jira and Confluence, signed in by OAuth or
   with a service account API key.
+setup: setup.md
 integrations:
   - integrations/atlassian.yaml

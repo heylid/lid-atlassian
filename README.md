@@ -42,10 +42,23 @@ Sources: Atlassian's Rovo MCP server documentation on support.atlassian.com: "Ge
 with the Atlassian Remote MCP server", "Configuring authentication via API token" and
 "Supported tools".
 
+## The setup guide
+
+`setup.md` is the extension's setup guide, named by `setup: setup.md` in `lid-extension.yaml`. Lid
+serves it to the person connecting Atlassian and to Lid's setup agent, which reads it before telling
+the user what to create. It covers where to create the credential, the exact permissions and
+why, what to enter for each setting, and a Failures table that maps an error to its fix. It covers OAuth, a service account key, what an organization admin must enable first, and
+why personal API tokens do not work.
+It is Markdown, at most 16 KiB, with no templates (`{{ ... }}`), and it must keep a `## Failures`
+section. Every step is checked against the provider's current documentation, which the guide
+links; the provider's wording may change, so update the guide when it does.
+`scripts/test-setup-guide.sh` tests these checks, and the validator runs them.
+
 ## How it is laid out
 
 ```
-lid-extension.yaml            the extension: name, title, its integrations
+lid-extension.yaml            the extension: name, title, its setup guide, its integrations
+setup.md                      the setup guide (served to people and to Lid's setup agent)
 integrations/atlassian.yaml   the integration: credential slot, MCP server, instructions
 schemas/                      vendored JSON Schemas (see schemas/README.md)
 scripts/validate.py           validates the manifests (what CI runs)

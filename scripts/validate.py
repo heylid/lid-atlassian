@@ -5,6 +5,7 @@ Also checks that every `source:` file exists and stays inside the repo.
 """
 import json
 import pathlib
+import re
 import sys
 import urllib.parse
 
@@ -61,6 +62,32 @@ for rel in ext.get("integrations", []):
             hosts = acc.get("rules", {}).get("hosts", [])
             if host not in hosts:
                 errors.append(f"{label}: {acc['type']} rules.hosts lack the server host {host}")
+
+# The setup guide (epic heylid/lid-system-docs#139, contract section 4): a Markdown file in this
+# repository, at most 16 KiB, no templates.
+SETUP_MAX = 16 * 1024
+setup = ext.get("setup")
+if setup is None:
+    errors.append("lid-extension.yaml: setup is missing")
+else:
+    sp = (root / setup).resolve()
+    if pathlib.PurePosixPath(setup).is_absolute() or ".." in pathlib.PurePosixPath(setup).parts or root not in sp.parents:
+        errors.append(f"lid-extension.yaml: setup {setup} leaves the repo")
+    elif not sp.is_file():
+        errors.append(f"lid-extension.yaml: setup {setup} does not exist")
+    else:
+        raw = sp.read_bytes()
+        if len(raw) > SETUP_MAX:
+            errors.append(f"{setup}: {len(raw)} bytes, more than {SETUP_MAX}")
+        try:
+            text = raw.decode("utf-8")
+        except UnicodeDecodeError:
+            errors.append(f"{setup}: not UTF-8")
+            text = ""
+        if "{{" in text or "{%" in text:
+            errors.append(f"{setup}: contains a template")
+        if not re.search(r"^## Failures$", text, re.M):
+            errors.append(f"{setup}: no '## Failures' section")
 
 if errors:
     print("\n".join(errors), file=sys.stderr)
