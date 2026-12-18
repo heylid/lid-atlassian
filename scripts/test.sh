@@ -11,7 +11,7 @@ python3 -I scripts/validate.py > /dev/null || fail "the manifests are refused"
 # broken NAME EDIT: copy the repo's manifests, apply a sed edit to the integration, expect refusal.
 broken() {
   rm -rf "$tmp/r"; mkdir -p "$tmp/r/integrations"
-  cp lid-extension.yaml "$tmp/r/"
+  cp lid-extension.yaml setup.md "$tmp/r/"
   sed -e "$2" integrations/atlassian.yaml > "$tmp/r/integrations/atlassian.yaml"
   if python3 -I scripts/validate.py "$tmp/r" 2> /dev/null; then fail "$1 was accepted"; fi
 }
@@ -25,3 +25,5 @@ grep -q 'url: "https://mcp.atlassian.com/v2/mcp"' integrations/atlassian.yaml ||
 grep -q 'type: mcp-oauth' integrations/atlassian.yaml || fail "mcp-oauth"
 grep -q 'format: "Bearer {secret}"' integrations/atlassian.yaml || fail "placement"
 echo "tests passed"
+
+scripts/test-setup-guide.sh

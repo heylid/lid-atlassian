@@ -19,6 +19,9 @@ credentials. Lid pins a commit of this repository and ships it built in.
 - **Clean up after your tests**: stop every process and remove every container your run
   started, and check (`ps`, `docker ps`) before you report done. A container that was already
   running belongs to other work: never reuse or stop it. (Guardrail 8.)
+- **`setup.md` is the setup guide** (`setup:` in `lid-extension.yaml`): at most 16 KiB, no
+  templates, a `## Failures` section. Check its steps against Atlassian's current docs when you
+  change it; keep it true to the rules below (no personal tokens).
 - **No secrets here, ever.** A manifest names a credential slot; the user connects a credential.
 - **A change to the slot name, a parameter or the integration's name is a breaking change** for
   every organization using the extension: Lid refuses to pin it without a migration.
